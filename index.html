@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberSecure Academy - Learn Ethical Cybersecurity</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #000000;
+            color: #00ff00;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 0, 0, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0, 255, 0, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(255, 0, 255, 0.1) 0%, transparent 50%),
+                linear-gradient(45deg, transparent 49%, rgba(0, 255, 0, 0.03) 50%, transparent 51%);
+            z-index: -1;
+            animation: backgroundPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes backgroundPulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 2px solid #00ff00;
+            box-shadow: 
+                0 0 20px rgba(0, 255, 0, 0.3),
+                inset 0 0 20px rgba(0, 255, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(0, 255, 0, 0.1), transparent);
+            animation: scanLine 3s linear infinite;
+        }
+
+        @keyframes scanLine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        h1 {
+            color: #00ff00;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 
+                0 0 5px #00ff00,
+                0 0 10px #00ff00,
+                0 0 20px #00ff00;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 1;
+            animation: textGlitch 3s ease-in-out infinite;
+        }
+
+        @keyframes textGlitch {
+            0%, 90%, 100% {
+                text-shadow: 
+                    0 0 5px #00ff00,
+                    0 0 10px #00ff00,
+                    0 0 20px #00ff00;
+            }
+            95% {
+                text-shadow: 
+                    0 0 5px #ff0000,
+                    0 0 10px #ff0000,
+                    0 0 20px #ff0000;
+                transform: translateX(2px);
+            }
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            color: #ff0080;
+            margin-bottom: 20px;
+            font-family: 'Courier New', monospace;
+            text-shadow: 0 0 10px #ff0080;
+            position: relative;
+            z-index: 1;
+        }
+
+        .ethics-notice {
+            background: rgba(255, 0, 0, 0.2);
+            border: 1px solid #ff0000;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+            color: #ff0000;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            text-shadow: 0 0 5px #ff0000;
+            animation: redPulse 2s ease-in-out infinite;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes redPulse {
+            0%, 100% { box-shadow: 0 0 5px #ff0000; }
+            50% { box-shadow: 0 0 20px #ff0000, 0 0 30px #ff0000; }
+        }
+
+        .os-selection {
+            background: rgba(0, 0, 0, 0.9);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 2px solid #00ff00;
+            box-shadow: 0 0 30px rgba(0, 255, 0, 0.2);
+        }
+
+        .section-title {
+            color: #00ff00;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            text-shadow: 0 0 10px #00ff00;
+            letter-spacing: 1px;
+        }
+
+        .os-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .os-card {
+            background: rgba(0, 0, 0, 0.9);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid #333;
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .os-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 0, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .os-card:hover::before {
+            left: 100%;
+        }
+
+        .os-card:hover {
+            transform: translateY(-5px);
+            border-color: #00ff00;
+            box-shadow: 
+                0 10px 30px rgba(0, 255, 0, 0.3),
+                0 0 20px rgba(0, 255, 0, 0.5);
+            color: #00ff00;
+        }
+
+        .os-card.selected {
+            border-color: #00ff00;
+            background: rgba(0, 255, 0, 0.1);
+            box-shadow: 
+                0 0 30px rgba(0, 255, 0, 0.4),
+                inset 0 0 20px rgba(0, 255, 0, 0.1);
+        }
+
+        .os-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .learning-modules {
+            display: none;
+            background: rgba(0, 0, 0, 0.9);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+            border: 2px solid #ff0080;
+            box-shadow: 0 0 30px rgba(255, 0, 128, 0.3);
+        }
+
+        .learning-modules.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in, glitchEffect 0.1s ease-in-out;
+        }
+
+        @keyframes glitchEffect {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-2px); }
+            40% { transform: translateX(2px); }
+            60% { transform: translateX(-1px); }
+            80% { transform: translateX(1px); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .module-card {
+            background: rgba(0, 0, 0, 0.95);
+            border-radius: 12px;
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid #333;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .module-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00ff00, transparent);
+            animation: topScan 2s linear infinite;
+        }
+
+        @keyframes topScan {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .module-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 
+                0 8px 25px rgba(0, 255, 0, 0.3),
+                0 0 20px rgba(255, 0, 128, 0.2);
+            border-color: #00ff00;
+            background: rgba(0, 20, 0, 0.8);
+        }
+
+        .module-title {
+            color: #00ff00;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            font-family: 'Courier New', monospace;
+            text-shadow: 0 0 5px #00ff00;
+        }
+
+        .module-description {
+            color: #c0c0c0;
+            font-size: 0.95em;
+            line-height: 1.5;
+            font-family: 'Courier New', monospace;
+        }
+
+        .difficulty {
+            display: inline-block;
+            background: rgba(0, 123, 255, 0.2);
+            color: #007bff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            margin-top: 10px;
+        }
+
+        .difficulty.beginner { background: rgba(40, 167, 69, 0.2); color: #28a745; }
+        .difficulty.intermediate { background: rgba(255, 193, 7, 0.2); color: #ffc107; }
+        .difficulty.advanced { background: rgba(220, 53, 69, 0.2); color: #dc3545; }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #888;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #00ff88, #00cc6a);
+            color: #000;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 255, 136, 0.3);
+        }
+
+        .content-area {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: none;
+        }
+
+        .content-area.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1> CYBER_NEXUS </h1>
+            <p class="subtitle">// DEEP_WEB_SECURITY_PROTOCOLS //</p>
+            <div class="ethics-notice">
+                <strong>⚠️ Ethical Use Only:</strong> This platform is designed for educational purposes and ethical cybersecurity learning. Always obtain proper authorization before testing security measures.
+            </div>
+        </header>
+
+        <div class="os-selection">
+            <h2 class="section-title">Choose Your Operating System</h2>
+            <div class="os-grid">
+                <div class="os-card" data-os="windows">
+                    <div class="os-icon">🪟</div>
+                    <h3>Windows</h3>
+                    <p>Learn Windows security fundamentals, PowerShell, and enterprise defense</p>
+                </div>
+                <div class="os-card" data-os="linux">
+                    <div class="os-icon">🐧</div>
+                    <h3>Linux</h3>
+                    <p>Master Linux security, command line tools, and server hardening</p>
+                </div>
+                <div class="os-card" data-os="macos">
+                    <div class="os-icon">🍎</div>
+                    <h3>macOS</h3>
+                    <p>Explore macOS security features, Unix fundamentals, and development security</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="learning-modules" id="modules">
+            <h2 class="section-title">// SELECT_OS_FIRST //</h2>
+            <div class="module-grid">
+                <!-- Modules will be dynamically loaded based on OS selection -->
+            </div>
+        </div>
+
+        <div class="content-area" id="content">
+            <h2 class="section-title">Module Content</h2>
+            <div id="content-body">
+                <p>Select an operating system and a learning module to begin your cybersecurity education journey.</p>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn" onclick="goBack()">← Back to Modules</button>
+                <button class="btn" onclick="nextLesson()">Next Lesson →</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>CyberSecure Academy - Promoting Ethical Cybersecurity Education</p>
+            <p>&copy; 2025 | Made by <strong>Kahuna & Bravosec</strong></p>
+        </footer>
+    </div>
+
+    <script>
+        let selectedOS = '';
+        let selectedModule = '';
+
+        // OS Selection Logic
+        document.querySelectorAll('.os-card').forEach(card => {
+            card.addEventListener('click', function() {
+                // Remove previous selection
+                document.querySelectorAll('.os-card').forEach(c => c.classList.remove('selected'));
+                
+                // Select current OS
+                this.classList.add('selected');
+                selectedOS = this.dataset.os;
+                
+                // Show modules
+                document.getElementById('modules').classList.add('active');
+                
+                // Update content based on OS
+                updateOSContent();
+            });
+        });
+
+        // Module Selection Logic
+        document.querySelectorAll('.module-card').forEach(card => {
+            card.addEventListener('click', function() {
+                selectedModule = this.dataset.module;
+                showModuleContent();
+            });
+        });
+
+        function updateOSContent() {
+            const moduleGrid = document.querySelector('.module-grid');
+            const sectionTitle = document.querySelector('#modules .section-title');
+            
+            const osModules = {
+                'windows': {
+                    title: '// WINDOWS_SECURITY_PROTOCOLS //',
+                    modules: [
+                        {
+                            id: 'windows-registry',
+                            icon: '🔧',
+                            title: 'Registry Exploitation & Defense',
+                            description: 'Master Windows Registry vulnerabilities, advanced persistence techniques, and hardening strategies.',
+                            difficulty: 'advanced'
+                        },
+                        {
+                            id: 'windows-powershell',
+                            icon: '⚡',
+                            title: 'PowerShell Security Framework',
+                            description: 'Deep dive into PowerShell attack vectors, obfuscation methods, and defensive scripting.',
+                            difficulty: 'intermediate'
+                        },
+                        {
+                            id: 'windows-privilege-escalation',
+                            icon: '🔐',
+                            title: 'Privilege Escalation Vectors',
+                            description: 'Advanced Windows privilege escalation techniques and mitigation strategies.',
+                            difficulty: 'advanced'
+                        },
+                        {
+                            id: 'windows-active-directory',
+                            icon: '🌐',
+                            title: 'Active Directory Security',
+                            description: 'AD attack methodologies, Kerberos vulnerabilities, and domain security hardening.',
+                            difficulty: 'advanced'
+                        },
+                        {
+                            id: 'windows-malware-analysis',
+                            icon: '🦠',
+                            title: 'Windows Malware Analysis',
+                            description: 'Static and dynamic malware analysis on Windows systems and sandbox evasion.',
+                            difficulty: 'advanced'
+                        },
+                        {
+                            id: 'windows-network-protocols',
+                            icon: '📡',
+                            title: 'Windows Network Protocols',
+                            description: 'SMB, RDP, WinRM protocol security and lateral movement techniques.',
+                            difficulty: 'intermediate'
+                        }
+                    ]
+                },
+                'linux': {
+                    title: '// LINUX_KERNEL_EXPLOITATION //',
+                    modules: [
+                        {
+                            id: 'linux-kernel-exploitation',
+                            icon: '🐧',
+                            title: 'Kernel Exploitation Techniques',
+                            description: 'Advanced Linux kernel vulnerabilities, rootkit development, and system call hijacking.',
+                            difficulty: 'advanced'
+                        },
+                        {
+                            id: 'linux-shell-scripting',
+                            icon: '💀',
+                            title: 'Advanced Shell Scripting',
+                            description: 'Bash exploitation, command injection, and automated penetration frameworks.',
+                            difficulty: 'intermediate'
+                        },
+                        {
+                            id: 'linux-container-security',
+                            icon: '📦',
+                            title: 'Container Security & Docker',
+                            description: 'Container escape techniques, Docker security vulnerabilities, and K8s exploitation.',
+                            difficulty: 'advanced'
+                        },
+                        {
+                            id: 'linux-network-stack',
+                            icon: '🔗',
+                            title: 'Network Stack Manipulation',
+                            description: 'iptables bypass, packet crafting, and low-level network protocol manipulation.',
+                            difficulty: 'advanced'
+                        },
+                        {
+                            id: 'linux-forensics',
+                            icon: '🔍',
+                            title: 'Linux Forensics & Anti-Forensics',
+                            description: 'Memory analysis, log manipulation, and evidence hiding techniques on Linux.',
+                            difficulty: 'intermediate'
+                        },
+                        {
+                            id: 'linux-buffer-overflow',
+                            icon: '💥',
+                            title: 'Buffer Overflow Exploitation',
+                            description: 'Stack/heap overflows, ROP chains, and modern exploitation mitigation bypass.',
+                            difficulty: 'advanced'
+                        }
+                    ]
+                },
+                'macos': {
+                    title: '// MACOS_STEALTH_OPERATIONS //',
+                    modules: [
+                        {
+                            id: 'macos-gatekeeper-bypass',
+                            icon: '🚪',
+                            title: 'Gatekeeper & SIP Bypass',
+                            description: 'Advanced macOS security bypass techniques, code signing manipulation, and SIP evasion.',
+                            difficulty: 'advanced'
+                        },
+                        {
+                            id: 'macos-keychain-exploitation',
+                            icon: '🔑',
+                            title: 'Keychain Exploitation',
+                            description: 'macOS Keychain attacks, credential extraction, and privilege escalation via keychain.',
+                            difficulty: 'intermediate'
+                        },
+                        {
+                            id: 'macos-persistence',
+                            icon: '👻',
+                            title: 'Persistence Mechanisms',
+                            description: 'LaunchAgents, kernel extensions, and advanced persistence techniques on macOS.',
+                            difficulty: 'advanced'
+                        },
+                        {
+                            id: 'macos-sandbox-escape',
+                            icon: '🏃',
+                            title: 'Sandbox Escape Techniques',
+                            description: 'App sandbox bypass, XPC service exploitation, and container escape methods.',
+                            difficulty: 'advanced'
+                        },
+                        {
+                            id: 'macos-codesigning',
+                            icon: '📝',
+                            title: 'Code Signing Manipulation',
+                            description: 'Certificate spoofing, signature bypass, and notarization evasion techniques.',
+                            difficulty: 'intermediate'
+                        },
+                        {
+                            id: 'macos-memory-analysis',
+                            icon: '🧠',
+                            title: 'Memory Analysis & Injection',
+                            description: 'Process injection, memory scanning, and runtime manipulation on macOS.',
+                            difficulty: 'advanced'
+                        }
+                    ]
+                }
+            };
+
+            if (osModules[selectedOS]) {
+                sectionTitle.textContent = osModules[selectedOS].title;
+                
+                moduleGrid.innerHTML = '';
+                osModules[selectedOS].modules.forEach(module => {
+                    const moduleCard = document.createElement('div');
+                    moduleCard.className = 'module-card';
+                    moduleCard.setAttribute('data-module', module.id);
+                    
+                    moduleCard.innerHTML = `
+                        <div class="module-title">${module.icon} ${module.title}</div>
+                        <div class="module-description">${module.description}</div>
+                        <span class="difficulty ${module.difficulty}">${module.difficulty.charAt(0).toUpperCase() + module.difficulty.slice(1)}</span>
+                    `;
+                    
+                    moduleCard.addEventListener('click', function() {
+                        selectedModule = this.dataset.module;
+                        showModuleContent();
+                    });
+                    
+                    moduleGrid.appendChild(moduleCard);
+                });
+            }
+        }
+
+        function showModuleContent() {
+            const modules = {
+                // Windows Modules
+                'windows-registry': {
+                    title: 'Registry Exploitation & Defense',
+                    content: `
+                        <h3>⚡ Windows Registry Deep Dive</h3>
+                        <p>Master advanced Windows Registry manipulation and exploitation techniques.</p>
+                        
+                        <h4>Advanced Topics:</h4>
+                        <ul>
+                            <li>Registry persistence mechanisms and detection</li>
+                            <li>Critical system key manipulation</li>
+                            <li>Registry-based privilege escalation</li>
+                            <li>Advanced forensic registry analysis</li>
+                        </ul>
+                        
+                        <div style="background: rgba(255, 0, 0, 0.1); padding: 15px; border-radius: 8px; margin: 20px 0; border: 1px solid #ff0000;">
+                            <strong>🚨 CRITICAL WARNING:</strong><br>
+                            Registry manipulation can permanently damage systems. Use only in authorized test environments.
+                        </div>
+                        
+                        <div style="background: rgba(0, 255, 0, 0.1); padding: 15px; border-radius: 8px; margin: 20px 0;">
+                            <strong>📝 ADD_CONTENT_HERE:</strong><br>
+                            This module is ready for your advanced Windows registry exploitation content.
+                        </div>
+                    `
+                },
+                'windows-powershell': {
+                    title: 'PowerShell Security Framework',
+                    content: `
+                        <h3>⚡ PowerShell Attack & Defense</h3>
+                        <p>Advanced PowerShell security analysis and exploitation techniques.</p>
+                        
+                        <h4>PowerShell Security Topics:</h4>
+                        <ul>
+                            <li>PowerShell obfuscation and evasion</li>
+                            <li>Constrained language mode bypass</li>
+                            <li>Script block logging analysis</li>
+                            <li>PowerShell Empire and Cobalt Strike</li>
+                        </ul>
+                        
+                        <div style="background: rgba(0, 255, 0, 0.1); padding: 15px; border-radius: 8px; margin: 20px 0;">
+                            <strong>📝 ADD_CONTENT_HERE:</strong><br>
+                            This module is ready for your PowerShell security content.
+                        </div>
+                    `
+                },
+                // Linux Modules  
+                'linux-kernel-exploitation': {
+                    title: 'Linux Kernel Exploitation',
+                    content: `
+                        <h3>🐧 Linux Kernel Deep Dive</h3>
+                        <p>Advanced kernel exploitation and rootkit development techniques.</p>
+                        
+                        <h4>Kernel Security Topics:</h4>
+                        <ul>
+                            <li>Kernel memory corruption vulnerabilities</li>
+                            <li>System call table manipulation</li>
+                            <li>Rootkit development and detection</li>
+                            <li>Kernel module loading and hiding</li>
+                        </ul>
+                        
+                        <div style="background: rgba(255, 0, 0, 0.1); padding: 15px; border-radius: 8px; margin: 20px 0; border: 1px solid #ff0000;">
+                            <strong>🚨 EXTREME CAUTION:</strong><br>
+                            Kernel exploitation can cause system crashes and data loss. Use only in isolated environments.
+                        </div>
+                        
+                        <div style="background: rgba(0, 255, 0, 0.1); padding: 15px; border-radius: 8px; margin: 20px 0;">
+                            <strong>📝 ADD_CONTENT_HERE:</strong><br>
+                            This module is ready for your Linux kernel exploitation content.
+                        </div>
+                    `
+                },
+                'linux-shell-scripting': {
+                    title: 'Advanced Shell Scripting',
+                    content: `
+                        <h3>💀 Advanced Shell Exploitation</h3>
+                        <p>Master advanced Bash scripting for security testing and automation.</p>
+                        
+                        <h4>Shell Security Topics:</h4>
+                        <ul>
+                            <li>Command injection and mitigation</li>
+                            <li>Bash vulnerability exploitation</li>
+                            <li>Automated penetration frameworks</li>
+                            <li>Shell obfuscation techniques</li>
+                        </ul>
+                        
+                        <div style="background: rgba(0, 255, 0, 0.1); padding: 15px; border-radius: 8px; margin: 20px 0;">
+                            <strong>📝 ADD_CONTENT_HERE:</strong><br>
+                            This module is ready for your advanced shell scripting content.
+                        </div>
+                    `
+                },
+                // macOS Modules
+                'macos-gatekeeper-bypass': {
+                    title: 'Gatekeeper & SIP Bypass',
+                    content: `
+                        <h3>🚪 macOS Security Bypass</h3>
+                        <p>Advanced macOS security mechanism bypass techniques.</p>
+                        
+                        <h4>macOS Bypass Topics:</h4>
+                        <ul>
+                            <li>Gatekeeper bypass methodologies</li>
+                            <li>System Integrity Protection (SIP) evasion</li>
+                            <li>Code signing manipulation</li>
+                            <li>Notarization bypass techniques</li>
+                        </ul>
+                        
+                        <div style="background: rgba(255, 0, 0, 0.1); padding: 15px; border-radius: 8px; margin: 20px 0; border: 1px solid #ff0000;">
+                            <strong>🚨 LEGAL WARNING:</strong><br>
+                            Security bypass techniques must only be used on authorized systems for legitimate security testing.
+                        </div>
+                        
+                        <div style="background: rgba(0, 255, 0, 0.1); padding: 15px; border-radius: 8px; margin: 20px 0;">
+                            <strong>📝 ADD_CONTENT_HERE:</strong><br>
+                            This module is ready for your macOS security bypass content.
+                        </div>
+                    `
+                },
+                'macos-keychain-exploitation': {
+                    title: 'Keychain Exploitation',
+                    content: `
+                        <h3>🔑 macOS Keychain Security</h3>
+                        <p>Advanced keychain exploitation and credential extraction techniques.</p>
+                        
+                        <h4>Keychain Security Topics:</h4>
+                        <ul>
+                            <li>Keychain database structure analysis</li>
+                            <li>Credential extraction methods</li>
+                            <li>Keychain privilege escalation</li>
+                            <li>Forensic keychain analysis</li>
+                        </ul>
+                        
+                        <div style="background: rgba(0, 255, 0, 0.1); padding: 15px; border-radius: 8px; margin: 20px 0;">
+                            <strong>📝 ADD_CONTENT_HERE:</strong><br>
+                            This module is ready for your macOS keychain exploitation content.
+                        </div>
+                    `
+                }
+            };
+
+            const contentArea = document.getElementById('content');
+            const contentBody = document.getElementById('content-body');
+            
+            if (modules[selectedModule]) {
+                contentBody.innerHTML = modules[selectedModule].content;
+                contentArea.classList.add('active');
+                contentArea.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                // Fallback for modules without specific content
+                contentBody.innerHTML = `
+                    <h3>🔥 ${selectedModule.toUpperCase().replace(/-/g, '_')}_MODULE</h3>
+                    <p>This advanced security module for ${selectedOS?.toUpperCase()} is ready for your content.</p>
+                    
+                    <div style="background: rgba(0, 255, 0, 0.1); padding: 15px; border-radius: 8px; margin: 20px 0;">
+                        <strong>📝 ADD_CONTENT_HERE:</strong><br>
+                        This module framework is ready for your specialized ${selectedOS} security content.
+                    </div>
+                `;
+                contentArea.classList.add('active');
+                contentArea.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function goBack() {
+            document.getElementById('content').classList.remove('active');
+        }
+
+        function nextLesson() {
+            alert('Add your next lesson content here! This platform is ready for your educational materials.');
+        }
+
+        // Add some interactive effects
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add typing effect to title
+            const title = document.querySelector('h1');
+            const text = title.textContent;
+            title.textContent = '';
+            
+            let i = 0;
+            function typeWriter() {
+                if (i < text.length) {
+                    title.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 100);
+                }
+            }
+            
+            setTimeout(typeWriter, 500);
+        });
+    </script>
+</body>
+</html>
